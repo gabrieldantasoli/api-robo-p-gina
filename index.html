@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de Ofertas</title>
+<meta name="claude:search" content="Página de apresentação do Monitor de Ofertas, ferramenta em desenvolvimento que acompanha preços de suplementos no Mercado Livre, guarda o histórico e identifica quedas reais de preço. Mostra um gráfico de exemplo com 30 dias de preço e a oferta detectada, os critérios usados e os passos do anúncio ao post. Parece uma landing page ou ficha técnica de produto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mute:light-dark(#596067,#9aa8ac);--teal:light-dark(#0b5d63,#5fbfc6);--rule:light-dark(#d7dbde,#28363a);--soft:light-dark(#eaf3f3,#11232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0;color:var(--ink)}
+h1{font-size:clamp(38px,5.5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:24px}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 48px;align-items:end}
+.status{grid-column:1/-1;margin:0;color:var(--teal);font-weight:600;font-size:14px}
+.lead{margin:0;font-size:17px;max-width:62ch;color:var(--mute)}
+.main .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--mute);margin-bottom:12px}
+figcaption b{display:block;color:var(--ink);font-size:17px}
+svg{display:block;width:100%;height:clamp(260px,34vw,360px)}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
+svg .v{font-size:15px;font-weight:600;fill:var(--ink)}
+svg .o{font-size:21px;font-weight:600;fill:var(--teal)}
+svg .g{stroke:var(--rule)}
+svg .m{stroke:var(--mute);stroke-dasharray:5 5}
+svg .l{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+svg .a{fill:var(--soft)}
+svg .d{fill:var(--teal);stroke:var(--bg);stroke-width:3}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{padding:18px 0;border-bottom:1px solid var(--rule)}
+dt{font-family:"Libre Caslon Text",Georgia,serif;font-size:32px;line-height:1.1;color:var(--teal)}
+dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.how{background:var(--soft)}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:28px}
+li{border-top:2px solid var(--teal);padding-top:14px}
+li b{display:block;font-size:17px;margin-bottom:4px}
+li span{color:var(--mute);font-size:15px}
+.data .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 48px}
+ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+ul li{border-top:0;border-bottom:1px solid var(--rule);padding:14px 0}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer p{margin:0}
+@media(max-width:760px){header .wrap,.main .wrap,.data .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="status">Em desenvolvimento</p>
+    <h1>Monitor de Ofertas</h1>
+    <p class="lead">Acompanha o preço de suplementos no Mercado Livre, guarda o histórico de cada produto e aponta quando uma queda de preço é real. As ofertas aprovadas são divulgadas em um grupo de promoções com link de afiliado.</p>
+  </div>
+</header>
+
+<section class="band main">
+  <div class="wrap">
+    <figure>
+      <figcaption><b>Como uma oferta é detectada</b>Creatina monohidratada 1 kg: preço nos últimos 30 dias comparado com a própria média</figcaption>
+      <svg id="c" role="img" aria-label="Gráfico de exemplo: o preço oscila perto de R$ 113 durante 30 dias e cai para R$ 94 no último dia, o menor preço do período."></svg>
+      <p class="note">Dados de exemplo, para ilustrar o funcionamento.</p>
+    </figure>
+    <dl>
+      <div><dt>30 min</dt><dd>intervalo entre consultas de preço</dd></div>
+      <div><dt>30 dias</dt><dd>janela do histórico usada para comparar</dd></div>
+      <div><dt>15%</dt><dd>queda mínima em relação à média para virar oferta</dd></div>
+      <div><dt>Só leitura</dt><dd>acesso à API oficial, sem alterar nada em nenhuma conta</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap">
+    <h2>Do anúncio ao post, em cinco passos</h2>
+    <ol>
+      <li><b>Consulta</b><span>Busca os produtos da lista monitorada pela API oficial do Mercado Livre.</span></li>
+      <li><b>Histórico</b><span>Grava preço, preço por kg, frete, vendedor e reputação de cada anúncio.</span></li>
+      <li><b>Detecção</b><span>Marca como oferta o menor preço em 30 dias ou uma queda de 15% ou mais sobre a média.</span></li>
+      <li><b>Revisão</b><span>Cada oferta passa por aprovação manual antes de ser divulgada.</span></li>
+      <li><b>Divulgação</b><span>A oferta aprovada vai para o grupo de promoções com link de afiliado.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band data">
+  <div class="wrap">
+    <h2>Usa apenas dados públicos dos anúncios</h2>
+    <ul>
+      <li>Lê título, preço, frete, vendedor e reputação, as mesmas informações visíveis na página do produto.</li>
+      <li>Não acessa dados de compradores, pedidos ou mensagens.</li>
+      <li>Não compra, não anuncia e não altera nada: o acesso é somente leitura.</li>
+      <li>Respeita os limites de consulta da API.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><p>Projeto independente, sem vínculo com o Mercado Livre.</p></div>
+</footer>
+
+<script>
+{
+  const p = [112,114,113,115,116,114,112,113,117,118,116,115,114,113,115,116,118,119,117,116,114,113,112,114,115,113,112,111,96,94];
+  const svg = document.getElementById('c');
+  const avg = p.reduce((a, b) => a + b, 0) / p.length;
+  const last = p[p.length - 1];
+  const pct = Math.round((1 - last / avg) * 100);
+  const brl = v => 'R$ ' + Math.round(v);
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    const x0 = 52, x1 = W - 120, y0 = 14, y1 = H - 30;
+    const lo = 88, hi = 122;
+    const X = i => x0 + (x1 - x0) * i / (p.length - 1);
+    const Y = v => y1 - (y1 - y0) * (v - lo) / (hi - lo);
+    let s = '';
+    for (const g of [90, 100, 110, 120]) {
+      s += `<line x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}" class="g"/><text x="${x0 - 8}" y="${Y(g) + 4}" text-anchor="end">R$ ${g}</text>`;
+    }
+    const pts = p.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    s += `<polygon points="${x0},${y1} ${pts} ${x1},${y1}" class="a"/>`;
+    s += `<line x1="${x0}" x2="${x1}" y1="${Y(avg)}" y2="${Y(avg)}" class="m"/>`;
+    s += `<polyline points="${pts}" class="l"/>`;
+    s += `<circle cx="${x1}" cy="${Y(last)}" r="6" class="d"/>`;
+    const gx = x1 + 14, ly = Y(last);
+    s += `<text x="${gx}" y="${Y(avg) - 4}">média</text><text x="${gx}" y="${Y(avg) + 14}" class="v">${brl(avg)}</text>`;
+    s += `<text x="${gx}" y="${ly - 26}" class="o">${brl(last)}</text><text x="${gx}" y="${ly - 6}">menor preço</text><text x="${gx}" y="${ly + 10}">em 30 dias</text><text x="${gx}" y="${ly + 26}">−${pct}% da média</text>`;
+    s += `<text x="${x0}" y="${H - 6}">30 dias atrás</text><text x="${x1}" y="${H - 6}" text-anchor="end">hoje</text>`;
+    svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+}
+</script>
+</body>
+</html>
